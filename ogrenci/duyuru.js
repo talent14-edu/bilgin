@@ -23,7 +23,7 @@
     const l = [], n = level(), t = current(), damga = earned().length;
     const odevler = ogretmenOdevleri();
     if (odevler.length) odevler.forEach(od => l.push({id: 'odev-' + od.id, ik: '../mobil/ikon/harita.png', zaman: 'Öğretmeninden', baslik: 'Yeni patika ödevi: ' + od.baslik, metin: od.aciklama, link: '#dersler'}));
-    else l.push({id: 'odev-demo-' + grade, ik: '../mobil/ikon/harita.png', zaman: 'Öğretmeninden', baslik: `Patika ödevi: ${t.title}`, metin: `${subject} patikasının İzle, Oyna ve Ölç adımlarını bu hafta bitir.`, link: '#patika'});
+    else l.push({id: 'odev-demo-' + grade, ik: '../mobil/ikon/harita.png', zaman: 'Öğretmeninden', baslik: `Patika ödevi: ${t.title}`, metin: `${subject} patikasının İzle, Oyna ve Ölç adımlarını bu hafta bitir.`, link: '#' + TEMA_ROTA});
     if (n < 3) l.push({id: `adim-${grade}-${subject}-${theme}-${n}`, ik: '../mobil/ikon/' + ['goz', 'yapboz', 'buyutec'][n] + '.png', zaman: 'Patikam', baslik: n ? `${3 - n} adım kaldı` : 'Patikan seni bekliyor', metin: `${t.title}: sıradaki adım ${labels[n]}.`, link: url('etkinlik.html') + '&adim=' + steps[n]});
     else l.push({id: `damga-${grade}-${subject}-${theme}`, ik: '../mobil/ikon/kupa.png', zaman: 'Patikam', baslik: 'Tema damgan pasaportunda!', metin: `${t.title} patikasını bitirdin. Yeni bir tema seçebilirsin.`, link: '#dersler'});
     if (!damga) l.push({id: 'ilk-damga', ik: '../mobil/ikon/defter.png', zaman: 'Pasaportum', baslik: 'İlk damganı kazan', metin: 'Bir tema patikasını bitirince pasaportuna ilk damgan basılır.', link: '#pasaport'});

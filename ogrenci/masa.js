@@ -50,7 +50,7 @@ function subjectPage(){
   return `<li class="themeCard ready${n===3?' complete':''}"><span class="themeNo">${n===3?'✓':i+1}</span><div><b>${title}</b><small>${t.lesson.konu} · ${n}/3 adım</small></div><button class="action" data-open="${t.id}">${n===3?'Tekrar aç':n?'Devam et':'Patikayı aç'} →</button></li>`;
  }).join('')}</ol></section>
 `;
- screen.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{theme=b.dataset.open;openRoute('patika')});
+ screen.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{theme=b.dataset.open;openRoute(TEMA_ROTA)});
 }
 const menuToggle=document.querySelector('.menuToggle');
 function setMenu(open){
@@ -104,7 +104,7 @@ function heroCarousel(l,n,art,next){
  const games=subjects().slice(0,3).map(s=>`<li><img src="../assets/ders/${icons[s]}.png" alt=""><span><b>${originals[grade+'|'+s].oyun.ad}</b><small>${s}</small></span></li>`).join('');
  const names=subjects().slice(0,3).map(s=>badgeNames[s]).filter(Boolean).join(', ');
  const slides=[
-  {label:'Haftanın önerisi',tone:'nane',img:art,copy:`<p class="eyebrow">Haftanın önerisi · ${subject} · ${grade}. sınıf</p><h2>${current().title}</h2><p>${l.konu}</p><a class="action" id="continue" href="${n===3?'#patika':url('etkinlik.html')+'&adim='+steps[n]}">${next} →</a>`},
+  {label:'Haftanın önerisi',tone:'nane',img:art,copy:`<p class="eyebrow">Haftanın önerisi · ${subject} · ${grade}. sınıf</p><h2>${current().title}</h2><p>${l.konu}</p><a class="action" id="continue" href="${n===3?'#'+TEMA_ROTA:url('etkinlik.html')+'&adim='+steps[n]}">${next} →</a>`},
   {label:'Yarışma',tone:'altin',img:'../assets/sahne/kar_yarisma.webp',copy:`<p class="eyebrow">Yarışma</p><h2>Talent Cup</h2><p>Yapay zekâ projeni takımınla kur, öğretmeninle birlikte yarışmaya katıl.</p><a class="action" href="https://talentcup.org" target="_blank" rel="noopener">Yarışmayı incele ↗</a>`},
   {label:'Günün sözü',tone:'lavanta',img:'../assets/sahne/kar_soz.webp',copy:`<p class="eyebrow">Günün sözü</p><blockquote><p>“${quote}”</p><footer>${who}</footer></blockquote>`},
   {label:'En çok oynanan oyunlar',tone:'petrol',img:'../assets/sahne/kar_oyun.webp',copy:`<p class="eyebrow">En çok oynanan oyunlar · ${grade}. sınıf</p><ul class="heroGames">${games}</ul><a class="action" href="#oyunlar">Oyun dolabını aç →</a>`},

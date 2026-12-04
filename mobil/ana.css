@@ -94,3 +94,49 @@ header{padding-right:64px}
  .extraGrid,.themeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
  nav a{flex-direction:row;font-size:14px;gap:6px}
 }
+/* Mobil anasayfa: kaydırmasız (vitrin + Patikam + Pasaportum) */
+#screen:has(>.anaKart){overflow:hidden}
+#screen:has(>.anaKart)>.heroCarousel{flex:1 1 0;min-height:200px;max-height:330px}
+.anaKart{display:flex;align-items:center;gap:12px;padding:11px 14px;border:1px solid #a8c3af;border-radius:20px;background:#fffdf3;box-shadow:0 3px 0 #d6e0d2;flex:none}
+.anaKart>img{width:46px;height:46px;object-fit:contain;padding:5px;border-radius:14px;background:#fff0d9;flex:none}
+.anaKart>span:not(.seal){flex:1;min-width:0;display:grid;gap:2px}.anaKart small{font-size:12.5px;font-weight:750;color:#31616a}.anaKart b{font-size:16px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.anaKart i{font-style:normal;font-size:26px;color:#245d55}
+.ppBar{display:flex;align-items:center;gap:8px}.ppBar progress{flex:1;height:8px;accent-color:#117d75}.ppBar em{font-style:normal;font-size:12.5px;font-weight:800;color:#144b50}
+.ppKart{background:linear-gradient(135deg,#fbfff2,#e8f3e6);border-color:#79aa93}
+/* Prod patikası: uzun, içinde kayan zikzak */
+.ppTrail{padding:12px 12px 12px}
+.ppTrail .trailTitle{gap:10px;align-items:center}.ppIkon{width:44px;height:44px;object-fit:contain;flex:none}.ppTrail .trailTitle>div{flex:1;min-width:0}.ppTrail h2{font-size:clamp(19px,5vw,26px)}
+.ppKaydir{flex:1;min-height:0;overflow-y:auto;margin:8px -12px;padding:0 4px;overscroll-behavior:contain;mask-image:linear-gradient(transparent,#000 14px,#000 calc(100% - 14px),transparent)}
+.ppLand{flex:none;--dot:54px;max-width:560px;margin:0 auto}
+.ppLand .track path{stroke-dasharray:1 9}
+.ppLand .node>span{font-size:22px}
+.ppLand .node.tarama{background:#f6e7c6;box-shadow:0 5px 0 #c9a86a}.ppLand .node.tarama.done{background:#e7f3df;box-shadow:0 5px 0 #268158}.ppLand .node.tarama.active{background:#fff1c9;box-shadow:0 5px 0 #c9a86a,0 0 0 6px #f6d98f}
+.ppLand .stopLabel{width:clamp(96px,30vw,170px)}.ppLand .stopLabel strong{font-size:14px;line-height:1.15}
+.ppTema{position:absolute;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;padding:5px 14px;border-radius:20px;background:#114d52;color:#fff;white-space:nowrap;max-width:calc(100% - 16px);box-shadow:0 3px 0 #083c41;z-index:1}
+.ppTema span{font-size:11px;font-weight:800;color:#a3d4c0;text-transform:uppercase;letter-spacing:.06em}.ppTema b{font-size:13.5px;overflow:hidden;text-overflow:ellipsis}
+/* Adım ekranı: içerik sayfası tam boy */
+#screen:has(>.ppCerceve){padding:8px;gap:8px}
+.ppDurakBar{display:flex;align-items:center;gap:8px}.ppDurakBar>div{flex:1;min-width:0}.ppDurakBar small{display:block;font-size:12px;color:#31616a;font-weight:750}.ppDurakBar b{display:block;font-size:15px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ppDurakBar .switchLesson{padding:7px 10px;font-size:13px;white-space:nowrap}.ppDurakBar .action{padding:8px 12px;font-size:14px;white-space:nowrap;background:#268158}
+.ppCerceve{flex:1;min-height:0;width:100%;border:1px solid #a8c3af;border-radius:16px;background:#fff}
+/* Pasaport (web.css'teki kitapçığın mobil hâli) */
+.passport{display:grid;gap:0;padding:0;overflow:hidden;border-color:#c9a86a;background:#fffaf0;box-shadow:0 5px 0 #e3d2ad;flex:none}
+.pasSol,.pasSag{display:flex;flex-direction:column;gap:10px;padding:14px 16px}
+.pasSol{background:linear-gradient(160deg,#103c50,#0e5a6e);color:#fff;align-items:center;text-align:center;border-bottom:4px dashed #e9d6a8}
+.pasBaslik{font:800 12px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#f7d58b;display:flex;justify-content:space-between;width:100%}.pasSol .pasBaslik{justify-content:center}.pasSag .pasBaslik{color:#8a5a12}.pasBaslik span{color:#7a6a4a;letter-spacing:0;text-transform:none}
+.pasSol .pasFoto{width:96px;height:96px;object-fit:contain;border-radius:22px;padding:4px;background:#fff6dd;border:4px solid #f7d58b}
+.pasSol dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%;margin:0;font-size:12px}.pasSol dt{display:none}
+.pasSol dd{margin:0;display:grid;gap:1px;padding:6px 4px;border-radius:12px;background:#ffffff14;border:1px solid #ffffff22;font-weight:800;font-size:14px;line-height:1.15;overflow-wrap:anywhere}
+.pasSol dd:before{content:attr(data-etiket);font-size:10.5px;font-weight:600;color:#bfe0e4}
+.pasNot{font-size:13px;color:#d6ecee}.pasSol .action{background:#ff8a3d;color:#3b2410}
+.damgalar{list-style:none;margin:0;padding:4px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.damga{position:relative;display:grid;place-items:center;align-content:center;text-align:center;aspect-ratio:1;width:100%;transform:rotate(var(--r));--c:#c0392b}
+.damga svg{position:absolute;inset:0;width:100%;height:100%}.damga .dDis{fill:none;stroke:var(--c);stroke-width:4;opacity:.85}.damga .dIc{fill:none;stroke:var(--c);stroke-width:2;stroke-dasharray:3 4;opacity:.7}
+.damga text{font:800 9.5px var(--ui);letter-spacing:.06em;fill:var(--c)}.damga img{position:relative;width:30%;height:30%;object-fit:contain}
+.damga b{position:relative;max-width:64%;font:800 10px/1.1 var(--el);color:var(--c)}.damga small{position:relative;font-size:8.5px;color:var(--c);opacity:.8}
+.damga.ton1{--c:#0e6e8c}.damga.ton2{--c:#268158}.damga.ton3{--c:#b4541a}
+.damga em{position:absolute;top:44%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);padding:1px 8px;border:2px solid #c0392b;border-radius:6px;background:#fffaf0e6;color:#c0392b;font:900 12px var(--ui);font-style:normal;letter-spacing:.12em}
+.damga.ornek{opacity:.78}.damga.bos{transform:none;border:3px dashed #e0d0ab;border-radius:50%;width:86%;justify-self:center}.damga.bos span{font:800 22px var(--el);color:#e0d0ab}
+@media(min-width:600px){.passport{grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr)}.pasSol{border-bottom:0;border-right:4px dashed #e9d6a8}.pasSol dl{grid-template-columns:repeat(2,minmax(0,1fr))}.damgalar{grid-template-columns:repeat(4,minmax(0,1fr))}.ppLand{--dot:60px}}
+
+@media(max-width:599px){.ppTrail .topicHint{display:none}.ppTrail .eyebrow{margin:0}}

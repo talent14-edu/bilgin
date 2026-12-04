@@ -1,5 +1,5 @@
 const root=document.querySelector('#iop'),space=document.querySelector('#space');
-document.querySelector('#back').href=url('uygulama.html','#patika');
+document.querySelector('#back').href=url('uygulama.html','#'+TEMA_ROTA);
 document.querySelector('#profile').href=url('uygulama.html','#profil');
 document.querySelector('#topic').textContent=lesson().konu;
 document.querySelector('#context').textContent=subject+' · '+current().title;

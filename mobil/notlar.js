@@ -30,6 +30,8 @@ function level(){return result()?3:Math.max(0,Math.min(2,Number(read('adim.'))||
 function selection(){return new URLSearchParams({k:grade,d:subject,tema:theme})}
 function remember(){write(ONEK+'patikam',selection().toString())}
 const webMode=document.documentElement.dataset.app==='web'||params.get('gorunum')==='web';
+// Temanın İzle-Oyna-Ölç patikası: webde #patika; mobilde #tema (mobil #patika = prod'daki uzun patika, prodpatika.js).
+const TEMA_ROTA=webMode?'patika':'tema';
 function url(file,hash=''){
  const q=selection();
  if(webMode){
