@@ -4,7 +4,7 @@
 // noktalarla ya da parmakla kaydırarak sonraki sayfaya geçilir.
 const Yatay = (() => {
   const sayfa = {};
-  let son = null, zaman = 0;
+  let son = null, zaman = 0, haber = 0, gonderilen = false;
   const kac = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
   // acik: bu ekran yatay ister mi; geri: perdedeki kaçış bağlantısı {href, yazi}
@@ -20,6 +20,15 @@ const Yatay = (() => {
     }
     if (geri) { const a = p.querySelector('.ycGeri'); a.href = geri.href; a.textContent = '← ' + geri.yazi; }
     document.documentElement.classList.toggle('yatayIster', !!acik);
+    // Simülatördeysek (iframe) cihazı kendiliğinden yan çevirsin diye haber ver; ekranlar arası
+    // geçişte kapat-aç titremesi olmasın diye yalnız karenin sonundaki durum gönderilir.
+    if (window.parent !== window) {
+      cancelAnimationFrame(haber);
+      haber = requestAnimationFrame(() => {
+        const simdi = document.documentElement.classList.contains('yatayIster');
+        if (simdi !== gonderilen) { gonderilen = simdi; try { window.parent.postMessage({tip: 'yatay-iste', acik: simdi}, '*'); } catch (e) {} }
+      });
+    }
     if (!acik) son = null;
   }
 
