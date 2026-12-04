@@ -24,38 +24,37 @@ function ppSiradaki(b=ppBiten()){const n=PROD_PATIKA.adimlar.findIndex((_,i)=>!b
 const ppTarama=t=>/Tarama Testi/.test(t);
 const ppTemaAdi=k=>(((typeof TEMALAR!=='undefined'&&TEMALAR['4|Matematik'])||[])[k]||'Tema').replace(/\s*\(\d+\)$/,'');
 
+// Patika yatay telefonda açılır (yatay.js): duraklar ekrana sığdığı kadar sayfalara bölünür, kaydırma yok.
 function prodPatika(){
  const P=PROD_PATIKA,b=ppBiten(),n=ppSiradaki(b),hepsi=n<0,adet=P.adimlar.length;
- const ADIM=88,BAS=54,xs=[50,74,50,26];
- let y=30,html='',yol=[];
- P.adimlar.forEach(([t],i)=>{
-  const tema=P.temalar.find(([a])=>a===i+1);
-  if(tema){html+=`<div class="ppTema" style="top:${y}px"><span>Tema ${tema[1]+1}</span><b>${escHtml(ppTemaAdi(tema[1]))}</b></div>`;y+=BAS}
-  y+=ADIM/2;const x=xs[i%4];yol.push([x,y]);
-  const done=b.has(i),active=i===n,acik=ppAcik(i,b),state=done?'done':active?'active':'locked',tar=ppTarama(t);
-  html+=`<div class="stop ${x>50?'west':'east'}" style="--x:${x}%;--y:${y}px"><button class="node ${state}${tar?' tarama':''}" data-durak="${i}" ${acik?'':'disabled'} aria-label="${i+1}. adım: ${escHtml(t)}${done?', tamamlandı':active?', başla':', kilitli'}">${tar?'<img class="nodeIcon" src="../mobil/ikon/buyutec.png" alt="">':`<span>${i+1}</span>`}${done?'<b class="doneTick" aria-hidden="true">✓</b>':''}</button>
-  <div class="stopLabel"><strong>${escHtml(t.replace(/^Tema \d Tarama Testi/,'Tarama testi'))}</strong><small>${tar?(/Zor/.test(t)?'Zor · ':'Orta · ')+'tarama':(i+1)+'. adım'}</small></div>
-  ${active?'<span class="startFlag">Başla</span><img class="guideWorm" src="../img/poz_selam.webp" alt="">':''}</div>`;
-  y+=ADIM/2;
+ Yatay.iste(true,{href:'#masa',yazi:'Anasayfaya dön'});
+ let grup='';
+ const duraklar=P.adimlar.map(([t],i)=>{
+  const tema=P.temalar.find(([a])=>a===i+1);if(tema)grup='Tema '+(tema[1]+1)+' · '+ppTemaAdi(tema[1]);
+  const done=b.has(i),tar=ppTarama(t);
+  return {baslik:t.replace(/^Tema \d Tarama Testi/,'Tarama testi'),alt:tar?'tarama':(i+1)+'. adım',durum:done?'done':i===n?'active':'locked',tur:tar?'tarama':'',grup,
+   href:ppAcik(i,b)?'#durak/'+i:'',yuz:tar?'<img src="../mobil/ikon/buyutec.png" alt="">':done?'✓':String(i+1),kilit:'Önce '+i+'. adımı bitir.'};
  });
- y+=ADIM/2;const sx=50;yol.push([sx,y]);
- html+=`<div class="stop east" style="--x:${sx}%;--y:${y}px"><button class="node award ${hepsi?'done':''}" data-odul aria-label="Patika damgası"><img class="nodeIcon" src="../mobil/ikon/kupa.png" alt=""></button><div class="stopLabel"><strong>Patika damgası</strong><small>${hepsi?'Kazanıldı':adet+' adımı bitir'}</small></div></div>`;
- y+=ADIM/2+10;
- const d=yol.map(([x,yy],i)=>i?`C${yol[i-1][0]} ${yol[i-1][1]+ADIM*.45} ${x} ${yy-ADIM*.45} ${x} ${yy}`:`M${x} ${yy}`).join(' ');
- const devam=hepsi?['#pasaport','Damgamı gör']:['#durak/'+n,n?'Kaldığım yerden devam et':'İlk adımı aç'];
- screen.innerHTML=`<div class="heading"><h1>Patikam</h1><a class="switchLesson" href="#dersler">Tema seç ↗</a></div>
- <section class="trail ppTrail"><div class="trailTitle"><img class="ppIkon" src="../assets/ders/matematik.png" alt=""><div><p class="eyebrow">${P.ders} · ${P.sinif}. sınıf</p><h2>${P.baslik}</h2><p class="topicHint">${adet} adım · ${P.temalar.length} tema · tarama testleriyle</p></div><span class="score" aria-label="${b.size} adım tamamlandı">${b.size}/${adet}</span></div>
- <div class="ppKaydir"><div class="land ppLand" style="height:${y}px"><svg class="track" viewBox="0 0 100 ${y}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}"/></svg>${html}</div></div>
- <a class="trailContinue" href="${devam[0]}"><span>${devam[1]}</span><b aria-hidden="true">→</b></a></section>`;
- screen.querySelectorAll('[data-durak]').forEach(el=>el.onclick=()=>location.hash='durak/'+el.dataset.durak);
- screen.querySelector('[data-odul]').onclick=()=>location.hash='pasaport';
- const hedef=screen.querySelector('.node.active')||screen.querySelector('[data-odul]'),kutu=screen.querySelector('.ppKaydir');
- if(hedef)requestAnimationFrame(()=>{kutu.scrollTop=Math.max(0,hedef.closest('.stop').offsetTop-kutu.clientHeight/2)});
+ duraklar.push({baslik:'Patika damgası',alt:hepsi?'Kazanıldı':adet+' adımı bitir',durum:hepsi?'done':'locked',tur:'odul',grup,href:hepsi?'#pasaport':'',yuz:'<img src="../mobil/ikon/kupa.png" alt="">',kilit:'Bütün adımları bitirince damgan pasaportuna basılır.'});
+ screen.innerHTML='<div class="ypKok" tabindex="-1"></div>';
+ Yatay.ciz(screen.querySelector('.ypKok'),{anahtar:'bilgin-prod'+P.id,geri:{href:'#masa',yazi:'Anasayfa'},kapak:'',ust:P.ders+' · '+P.sinif+'. sınıf',baslik:P.baslik,ilerleme:[b.size,adet],ekler:[{href:'#dersler',yazi:'Tema seç'}],maskot:'../img/poz_selam.webp',duraklar});
+}
+
+// Seçilen temanın İzle-Oyna-Ölç patikası da yatay (mobilde #tema).
+function temaPatika(){
+ const l=lesson(),n=level();
+ Yatay.iste(true,{href:'#ders',yazi:'Derse dön'});
+ const hints=[l.v.length+' sahne',l.oyun.ad,l.test.length+' soru'],marks=['goz','yapboz','buyutec'];
+ const duraklar=labels.map((t,i)=>({baslik:t,alt:hints[i],durum:i<n?'done':i===n?'active':'locked',href:i<=n?url('etkinlik.html')+'&adim='+steps[i]:'',yuz:`<img src="../mobil/ikon/${marks[i]}.png" alt="">`,kilit:'Önce '+labels[i-1]+' adımını bitir.'}));
+ duraklar.push({baslik:'Patika damgası',alt:n===3?'Kazanıldı':'3 adımı tamamla',durum:n===3?'done':'locked',tur:'odul',href:n===3?'#pasaport':'',yuz:'<img src="../mobil/ikon/kupa.png" alt="">',kilit:'İzle, Oyna ve Ölç bitince damgan basılır.'});
+ screen.innerHTML='<div class="ypKok" tabindex="-1"></div>';
+ Yatay.ciz(screen.querySelector('.ypKok'),{anahtar:'bilgin-tema-'+grade+subject+theme,geri:{href:'#ders',yazi:'Ders'},ust:subject+' · '+grade+'. sınıf · '+l.konu,baslik:current().title,ilerleme:[n,3],ekler:[{href:'#dersler',yazi:'Tema seç'}],maskot:'../img/poz_selam.webp',duraklar});
 }
 
 function prodDurak(arg){
  const P=PROD_PATIKA,i=Math.max(0,Math.min(P.adimlar.length-1,Number(arg)||0)),b=ppBiten();
  if(!ppAcik(i,b)){location.replace('#patika');return}
+ Yatay.iste(true,{href:'#patika',yazi:'Patikama dön'});
  const [t,yol]=P.adimlar[i],son=i===P.adimlar.length-1;
  screen.innerHTML=`<div class="ppDurakBar"><a class="switchLesson" href="#patika">← Patikam</a><div><small>${i+1}/${P.adimlar.length} · ${ppTarama(t)?'Tarama testi':'Ders adımı'}</small><b>${escHtml(t)}</b></div><button type="button" class="action" data-bitti>${b.has(i)?(son?'Patikam →':'Sıradaki →'):'Bitirdim ✓'}</button></div>
  <iframe class="ppCerceve" src="${P.kok+yol}/" title="${escHtml(t)}" allow="autoplay; fullscreen; clipboard-write"></iframe>`;
@@ -79,5 +78,7 @@ function mobilAna(){
  mountHero(screen.querySelector('.heroCarousel'));
 }
 
-window.EK_EKRAN={masa:mobilAna,patika:prodPatika,durak:prodDurak};
+window.EK_EKRAN={masa:mobilAna,patika:prodPatika,durak:prodDurak,tema:temaPatika};
+// Patika dışındaki ekranlar dikeyde de açılır (bu dinleyici mobil.js'in render'ından önce çalışır).
+addEventListener('hashchange',()=>Yatay.iste(false));
 window.EK_SEKME={durak:'patika',tema:'patika'};

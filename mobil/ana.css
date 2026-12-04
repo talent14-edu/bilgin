@@ -140,3 +140,8 @@ header{padding-right:64px}
 @media(min-width:600px){.passport{grid-template-columns:minmax(230px,.8fr) minmax(0,1.6fr)}.pasSol{border-bottom:0;border-right:4px dashed #e9d6a8}.pasSol dl{grid-template-columns:repeat(2,minmax(0,1fr))}.damgalar{grid-template-columns:repeat(4,minmax(0,1fr))}.ppLand{--dot:60px}}
 
 @media(max-width:599px){.ppTrail .topicHint{display:none}.ppTrail .eyebrow{margin:0}}
+
+/* Yatay patika (yatay.js): BİLGİN renkleri */
+:root{--yp-ana:#097b85;--yp-ana-g:#075663;--yp-bitti:#268158;--yp-bitti-g:#145a40;--yp-kilit:#dae2d5;--yp-kilit-g:#a5b4a5;--yp-yol:#9db8a3;--yp-zemin:#fffdf4;--yp-yazi:#0b2e4f;--yp-yumusak:#a3d4c0;--yp-font:'Trebuchet MS',system-ui,sans-serif}
+#screen:has(>.ypKok){padding:4px 6px;overflow:hidden}
+.ypKok{border:1px solid #9fbeb3;border-radius:20px;background:radial-gradient(ellipse at 5% 90%,#dceccc 1%,transparent 42%),linear-gradient(150deg,#fffdf3,#eef4e6)}
