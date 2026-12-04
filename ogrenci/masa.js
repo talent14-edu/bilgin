@@ -1,9 +1,9 @@
-﻿function subjectCards(){
+function subjectCards(){
  return subjects().map((s,i)=>`<button class="subjectCard hue${i%3}" data-course="${s}"><img src="../assets/ders/${icons[s]}.png" alt=""><span><b>${s}</b><small>${themeList(grade,s).length} tema</small></span><i aria-hidden="true">›</i></button>`).join('');
 }
 function bindCourses(){
  screen.querySelectorAll('[data-course]').forEach(b=>b.onclick=()=>{
-  subject=b.dataset.course;theme='temel';openRoute('dersler');
+  subject=b.dataset.course;theme='temel';openRoute('ders');
  });
 }
 function desk(){
@@ -12,14 +12,21 @@ function desk(){
  const next=n===3?'Patikayı tekrar aç':n===0?'Patikaya başla':'Kaldığın yerden devam et';
  screen.innerHTML=`<div class="deskTitle"><h1>Merhaba, ${escHtml(account().ad)}!</h1><a href="#pasaport"><img src="../mobil/ikon/madalya.png" alt=""> ${stamps.length} damga</a></div>
  <div class="deskLayout">${heroCarousel(l,n,art,next)}
- <section class="journey"><div class="sectionTitle"><h2>Patikam</h2><a href="#patika">Haritayı aç →</a></div><ol>${labels.map((label,i)=>`<li class="${i<n?'complete':i===n?'next':''}"><span>${i<n?'✓':i+1}</span><div><b>${label}</b><small>${[l.v.length+' anlatım sahnesi',l.oyun.ad,l.test.length+' soru'][i]}</small></div></li>`).join('')}</ol><div class="journeyFoot"><img src="../mobil/ikon/kupa.png" alt=""><span>${n===3?'Damgan pasaportunda':'Tema damgası'}</span><b>${n}/3</b></div></section></div>
+ ${webMode?'':passCard(stamps,n)}<section class="journey"><div class="sectionTitle"><h2>Patikam</h2><a href="#patika">Haritayı aç →</a></div><ol>${labels.map((label,i)=>`<li class="${i<n?'complete':i===n?'next':''}"><span>${i<n?'✓':i+1}</span><div><b>${label}</b><small>${[l.v.length+' anlatım sahnesi',l.oyun.ad,l.test.length+' soru'][i]}</small></div></li>`).join('')}</ol><div class="journeyFoot"><img src="../mobil/ikon/kupa.png" alt=""><span>${n===3?'Damgan pasaportunda':'Tema damgası'}</span><b>${n}/3</b></div></section></div>
  <section class="courses"><div class="sectionTitle"><h2>Derslerim</h2><a href="#dersler">Tema seç →</a></div><div class="courseGrid">${subjectCards()}</div></section>`;
  bindCourses();mountHero(screen.querySelector('.heroCarousel'));
+}
+// Mobil anasayfada "Patikam" özeti yerine prod'daki "Pasaportum" kartı: son 3 damga, damga ve rozet sayısı.
+function passCard(stamps,n){
+ const list=subjects(),badges=list.filter(s=>stamps.some(x=>x.grade===grade&&x.subject===s)).length;
+ const body=stamps.length?`<ul class="passList">${stamps.slice(0,3).map(e=>`<li><span class="seal"><img src="../assets/ders/${icons[e.subject]||'fen'}.png" alt=""></span><span><b>${escHtml(e.theme)}</b><small>${escHtml(e.subject)} · ${e.grade}. sınıf · ✓ tamamlandı</small></span></li>`).join('')}</ul>`
+  :`<div class="passEmpty"><span class="seal empty"><img src="../mobil/ikon/defter.png" alt=""></span><div><b>İlk damganı kazan</b><p>Bir temanın İzle, Oyna ve Ölç adımlarını bitir, damgan pasaportuna basılsın.</p></div></div><a class="action" href="#patika">${n?'Devam et: ':'Başla: '}${escHtml(current().title)} →</a>`;
+ return `<section class="passCard"><div class="sectionTitle"><h2>Pasaportum</h2><a href="#pasaport">Pasaportu aç →</a></div>${body}<div class="journeyFoot"><img src="../mobil/ikon/madalya.png" alt=""><span>${stamps.length} damga</span><b>${badges}/${list.length} rozet</b></div></section>`;
 }
 function games(){
  screen.innerHTML=`<div class="deskTitle"><h1>Oyun dolabı</h1></div><div class="gameGrid">${subjects().map(s=>{
   const l=originals[grade+'|'+s],q=new URLSearchParams({k:grade,d:s});
-  return `<article class="gameCard"><img src="../assets/ders/${icons[s]}.png" alt=""><p class="eyebrow">${s}</p><h2>${l.oyun.ad}</h2><p>${l.oyun.yonerge}</p><a class="action" href="oyun.html?${q}">Oyna →</a></article>`;
+  return `<article class="gameCard"><img src="../assets/ders/${icons[s]}.png" alt=""><p class="eyebrow">${s}</p><h2>${l.oyun.ad}</h2><p>${l.oyun.yonerge}</p><a class="action" href="${webMode?'':'../ogrenci/'}oyun.html?${q}${webMode?'':'&geri=mobil'}">Oyna →</a></article>`;
  }).join('')}</div>`;
 }
 function themeLevel(k,s,t){return result(k,s,t)?3:Math.max(0,Math.min(2,Number(stored(key('adim.',k,s,t)))||0))}
@@ -41,7 +48,8 @@ function subjectPage(){
   if(!t)return `<li class="themeCard soon"><span class="themeNo">${i+1}</span><div><b>${title}</b><small>Program teması · yakında</small></div></li>`;
   const n=themeLevel(grade,subject,t.id);
   return `<li class="themeCard ready${n===3?' complete':''}"><span class="themeNo">${n===3?'✓':i+1}</span><div><b>${title}</b><small>${t.lesson.konu} · ${n}/3 adım</small></div><button class="action" data-open="${t.id}">${n===3?'Tekrar aç':n?'Devam et':'Patikayı aç'} →</button></li>`;
- }).join('')}</ol></section>`;
+ }).join('')}</ol></section>
+`;
  screen.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{theme=b.dataset.open;openRoute('patika')});
 }
 const menuToggle=document.querySelector('.menuToggle');
@@ -51,8 +59,8 @@ function setMenu(open){
  menuToggle.setAttribute('aria-label',open?'Menüyü daralt':'Menüyü genişlet');
  write('bilgin.menu',open?'acik':'kapali');
 }
-setMenu(stored('bilgin.menu')!=='kapali');
-menuToggle.onclick=()=>setMenu(document.body.classList.contains('navMini'));
+if(menuToggle){setMenu(stored('bilgin.menu')!=='kapali');
+menuToggle.onclick=()=>setMenu(document.body.classList.contains('navMini'));}
 // Ek patikalar: skills outside the Maarif subjects, drawn from the paths the
 // AI-LA ecosystem already runs (Talent14, AI-GALAXY, Okumino).
 const discoverIcons={

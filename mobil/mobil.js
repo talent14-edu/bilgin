@@ -6,7 +6,7 @@ const icons={'Matematik':'matematik','Fen Bilimleri':'fen','Türkçe':'turkce','
 if(gradeSelect)gradeSelect.onchange=()=>{
  grade=gradeSelect.value;
  if(!subjects().includes(subject))subject=subjects()[0];
- theme='temel';const route=location.hash.slice(1);openRoute(webMode?(route||'masa'):(['profil','pasaport','hesap'].includes(route)?route:'dersler'));
+ theme='temel';openRoute(location.hash.slice(1)||'masa');
 };
 function openRoute(route){
  remember();history.replaceState(null,'',url('uygulama.html','#'+route));render();
@@ -29,27 +29,10 @@ function path(){
      ${active?'<span class="startFlag">Başla</span><img class="guideWorm" src="../img/poz_selam.webp" alt="">':''}</div>`;
  }).join('');
  const road='M29 16 C29 26 67 27 67 39 S30 50 30 62 S63 74 63 85';
- screen.innerHTML='<div class="heading"><h1>Patikam</h1><a class="switchLesson" href="#'+(webMode?'ders':'dersler')+'">Tema seç ↗</a></div>'+`<section class="trail"><div class="trailTitle"><div><p class="eyebrow">${subject} · ${grade}. sınıf</p><h2>${current().title}</h2><p class="topicHint">${l.konu}</p></div><span class="score" aria-label="${n} adım tamamlandı">${n}/3</span></div>
+ screen.innerHTML='<div class="heading"><h1>Patikam</h1><a class="switchLesson" href="#ders">Tema seç ↗</a></div>'+`<section class="trail"><div class="trailTitle"><div><p class="eyebrow">${subject} · ${grade}. sınıf</p><h2>${current().title}</h2><p class="topicHint">${l.konu}</p></div><span class="score" aria-label="${n} adım tamamlandı">${n}/3</span></div>
  <div class="land"><svg class="track" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="${road}"/></svg>${nodes}</div><a class="trailContinue" href="${n===3?'#pasaport':url('etkinlik.html')+'&adim='+steps[n]}"><span>${n===3?'Damgamı gör':n===0?'İlk adımı aç':'Kaldığım yerden devam et'}</span><b aria-hidden="true">→</b></a></section>`;
  screen.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>location.href=url('etkinlik.html')+'&adim='+steps[Number(b.dataset.step)]);
  screen.querySelector('[data-award]').onclick=()=>location.hash='pasaport';
-}
-function catalog(){
- screen.innerHTML='<h1>Dersler</h1><form id="choices" class="paper choices"><label>Ders<select id="subject"></select></label><label>Tema<select id="theme"></select></label><article id="preview"></article><button class="action">Patikayı aç →</button></form>';
- const course=screen.querySelector('#subject'),picker=screen.querySelector('#theme');
- for(const s of subjects())course.add(new Option(s,s,false,s===subject));
- function populate(preferred){
-  picker.replaceChildren();
-  for(const t of themeList(grade,course.value))picker.add(new Option(t.title,t.id,false,t.id===preferred));
-  preview();
- }
- function preview(){
-  const t=themeList(grade,course.value).find(x=>x.id===picker.value);
-  const completed=result(grade,course.value,t.id);
-  screen.querySelector('#preview').innerHTML=`<img class="bookIcon" src="../assets/ders/${icons[course.value]}.png" alt=""><div><p class="eyebrow">${completed?'✓ Damga kazanıldı':'İzle · Oyna · Ölç'}</p><h2>${t.lesson.konu}</h2><p>${t.lesson.oyun.ad} · ${t.lesson.test.length} soru</p></div>`;
- }
- course.onchange=()=>populate('temel');picker.onchange=preview;populate(theme);
- screen.querySelector('form').onsubmit=e=>{e.preventDefault();subject=course.value;theme=picker.value;openRoute('patika')};
 }
 let stampPage=0;
 function pages(count,index,update){
@@ -166,17 +149,17 @@ function profile(page){
  }
 }
 function render(){
- let page=location.hash.slice(1)||(webMode?'masa':'patika');
+ let page=location.hash.slice(1)||'masa';
  document.body.dataset.band=Number(grade)<=3?'ilk':Number(grade)>=7?'ust':'orta';
  if(['harita','defter','rozetler'].includes(page))page='profil';
- if(page==='beceri')page=webMode?'masa':'patika';
- if(page==='kesif'||(page==='ekpatika'&&!webMode))page='dersler';
- if(page==='ders'&&!webMode)page='dersler';
+ if(page==='beceri')page='masa';
+ if(page==='kesif')page='dersler';
  const tab=['pasaport','hesap'].includes(page)?'profil':['ders','ekpatika'].includes(page)?'dersler':page;
  const [ek,ekArg]=page.split('/'),ekSekme=window.EK_SEKME&&EK_SEKME[ek];
  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+(ekSekme||tab))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
  if(window.EK_EKRAN&&EK_EKRAN[ek])return EK_EKRAN[ek](ekArg);
  if(webMode&&page==='masa'&&window.EK_ANA)return EK_ANA();
- if(webMode&&page==='masa')desk();else if(webMode&&page==='oyunlar')games();else if(webMode&&page==='dersler')subjectsPage();else if(webMode&&page==='ders')subjectPage();else if(webMode&&page==='ekpatika')extraPage();else if(page==='dersler')catalog();else if(['profil','pasaport','hesap'].includes(page))profile(page);else path();
+ // Mobil de prod'daki beş ekranı kullanır (masa.js): Anasayfa, Dersler > ders > tema, Ek patikalar, Oyun dolabı.
+ if(page==='masa')desk();else if(page==='oyunlar')games();else if(page==='dersler')subjectsPage();else if(page==='ders')subjectPage();else if(page==='ekpatika')extraPage();else if(['profil','pasaport','hesap'].includes(page))profile(page);else path();
 }
 window.addEventListener('pageshow',render);window.addEventListener('hashchange',render);render();

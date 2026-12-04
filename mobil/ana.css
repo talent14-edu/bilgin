@@ -1,0 +1,96 @@
+/* Mobil: prod'daki Anasayfa, Dersler, ders temaları, Ek patikalar ve Oyun dolabı (ekranlar ogrenci/masa.js'te).
+   Web'deki ogrenci/web.css'in telefon ve tablete uyarlanmış hâli; mobil kabuğa (üst bar, alt menü) dokunmaz. */
+#screen{overflow-y:auto;overscroll-behavior:contain}
+nav{padding-inline:4px}nav a{display:flex;flex-direction:column;align-items:center;gap:1px;padding:4px 2px;font-size:11.5px;min-width:0}
+nav img,nav .navEv{width:24px;height:24px;object-fit:contain}
+.navEv{fill:none;stroke:#0e6e8c;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+header{padding-right:64px}
+.deskTitle,.sectionTitle,.journeyFoot{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.deskTitle h1{font-size:clamp(24px,6.4vw,34px)}
+.deskTitle>a{display:inline-flex;align-items:center;gap:6px;flex:none;background:#fff3cf;border:1px solid #d8c196;border-radius:18px;padding:5px 11px;font-size:14px;font-weight:750;color:#245d55}.deskTitle img{width:21px}
+.sectionTitle h2{font-size:21px}.sectionTitle a{color:#245d55;font-weight:750;font-size:14px;white-space:nowrap}
+.pageNote{font-size:13px;color:#4e655c;font-weight:650}
+.deskLayout{display:grid;gap:12px}
+/* vitrin */
+.featured{position:relative;border:1px solid #a8c3af;border-radius:22px;overflow:hidden}
+.heroCarousel{min-height:clamp(250px,62vw,330px);background:#fffdf6;isolation:isolate}
+.heroSlides{position:absolute;inset:0}
+.heroSlide{--bg1:#daefe5;--bg2:#f2f2d5;position:absolute;inset:0;display:block;background:radial-gradient(ellipse at 79% 34%,#fff8dc 2%,transparent 51%),linear-gradient(120deg,var(--bg1),var(--bg2));opacity:0;transform:translateX(40px);transition:opacity .4s ease,transform .4s ease;pointer-events:none}
+.heroSlide.is-left{transform:translateX(-40px)}.heroSlide.is-on{opacity:1;transform:none;pointer-events:auto}
+.heroSlide.tone-altin{--bg1:#fbeccb;--bg2:#fff6e2}.heroSlide.tone-lavanta{--bg1:#ece6fb;--bg2:#f7f3ff}.heroSlide.tone-petrol{--bg1:#d6ecf2;--bg2:#eef7f9}.heroSlide.tone-mandalina{--bg1:#ffe3cc;--bg2:#fff4ea}
+.featureArt{position:absolute;inset:6% 0 18% 52%;display:grid;align-items:center}.featureArt img{width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 6px #505e361a)}
+.featureCopy{position:relative;width:60%;height:100%;padding:16px 0 50px 16px;display:grid;align-content:center;justify-items:start;gap:7px}
+.featureCopy h2{font-size:clamp(20px,5.4vw,30px);line-height:1.08}.featureCopy p:not(.eyebrow){font-size:14px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.featureCopy .eyebrow{margin:0;font-size:12px}.featureCopy .action{padding:8px 12px;font-size:14px;margin-top:2px}
+.heroSlide blockquote{margin:0;display:grid;gap:8px}.heroSlide blockquote p{font:800 clamp(17px,4.6vw,24px)/1.22 var(--el);color:#0b2e4f;-webkit-line-clamp:5}.heroSlide blockquote footer{font-weight:750;font-size:14px;color:#4b6660}
+.heroGames{list-style:none;margin:0;padding:0;display:grid;gap:6px;width:100%}.heroGames li{display:flex;align-items:center;gap:8px;background:#fffdf8cc;border:1px solid #b9d6df;border-radius:12px;padding:4px 8px 4px 4px}.heroGames img{width:30px;height:30px;object-fit:contain}.heroGames b,.heroGames small{display:block;font-size:13px;line-height:1.15}.heroGames small{color:#4e655c;font-size:12px}.heroGames li:nth-child(n+3){display:none}
+.heroNav{position:absolute;left:16px;right:10px;bottom:10px;display:flex;align-items:center;gap:6px;z-index:2}
+.heroDots{display:flex;align-items:center;gap:6px;margin-right:auto}.heroDots button{position:relative;width:9px;height:9px;min-height:0;padding:0;border:0;border-radius:6px;background:#0b2e4f33;overflow:hidden;transition:width .3s}.heroDots button[aria-selected=true]{width:34px;background:#0b2e4f26}.heroDots i{position:absolute;inset:0;width:0;background:#0e6e8c;border-radius:inherit}.heroDots button[aria-selected=true] i{width:100%}.is-running .heroDots .is-fill i{width:0;animation:heroFill 4.5s linear forwards}@keyframes heroFill{to{width:100%}}
+.heroArrow{display:grid;place-items:center;width:32px;height:32px;min-height:0;padding:0;border:1px solid #0b2e4f26;border-radius:50%;background:#fffdf8d9;color:#0b2e4f;font:700 21px/1 var(--ui)}
+@media(prefers-reduced-motion:reduce){.heroSlide{transition:none}}
+/* Pasaportum kartı (prod Home) */
+.passCard,.journey{border:1px solid #a8c3af;border-radius:22px;background:#fffdf3;padding:14px;display:grid;gap:10px}
+.journey{display:none}
+.passList{list-style:none;margin:0;padding:0;display:grid;gap:8px}.passList li{display:flex;align-items:center;gap:10px}
+.passList b,.passList small{display:block;line-height:1.2}.passList small{font-size:13px;color:#4e655c}
+.seal{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#fff3cf;border:2px dashed #d99a4e}.seal img{width:28px;height:28px;object-fit:contain}.seal.empty{background:#eef5eb;border-color:#a4b9ac}
+.passEmpty{display:flex;align-items:center;gap:12px}.passEmpty p{font-size:14px;color:#4e655c;line-height:1.3}.passCard>.action{justify-self:stretch;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.journeyFoot{padding-top:8px;border-top:1px dashed #c6cfba;font-size:14px}.journeyFoot img{width:24px}.journeyFoot span{margin-right:auto}
+/* Derslerim (anasayfa) */
+.courses{display:grid;gap:10px;padding-bottom:4px}
+.courseGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.subjectCard{display:flex;align-items:center;gap:9px;text-align:left;padding:9px;border:1px solid #bccdc0;border-radius:16px;background:#fffdf6;min-height:0}
+.subjectCard img{width:40px;height:40px;flex:none;object-fit:contain;padding:4px;border-radius:12px;background:#e5f1e4}.hue1 img{background:#fff0d9}.hue2 img{background:#e2eef2}
+.subjectCard span{min-width:0}.subjectCard b,.subjectCard small{display:block;line-height:1.15}.subjectCard b{font-size:14.5px}.subjectCard small{font-size:12.5px;color:#4e655c}.subjectCard i{display:none}
+/* Dersler */
+.lessonGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:4px}
+.lessonCard{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:12px;border:1px solid #bccdc0;border-radius:18px;background:#fffdf6;box-shadow:0 3px 0 #d6e0d2;min-height:0}
+.lessonCard img{width:56px;height:56px;object-fit:contain;padding:6px;border-radius:16px;background:#e5f1e4}.lessonCard.hue1 img{background:#fff0d9}.lessonCard.hue2 img{background:#e2eef2}
+.lessonName b{display:block;font:800 17px/1.1 var(--el)}.lessonName small{display:block;margin-top:2px;color:#4e655c;font-size:12.5px;line-height:1.25}
+.lessonMeter{display:flex;align-items:center;gap:6px;width:100%;margin-top:auto}.lessonMeter progress{flex:1;min-width:0;height:8px;accent-color:#117d75}.lessonMeter small{font-size:12px;color:#365d59;white-space:nowrap}
+.lessonCard i{position:absolute;top:10px;right:13px;font-style:normal;font-size:24px;color:#245d55}
+.lessonCard.extraLesson{grid-column:1/-1;flex-direction:row;align-items:center;border-color:#a9cdd8;background:linear-gradient(150deg,#f2f9fb,#e0eff4);box-shadow:0 3px 0 #c3dce4}.extraLesson .lessonName{flex:1}.extraLesson .lessonName b{color:#0b4f66}.extraLesson .lessonMeter{width:auto;margin:0 22px 0 0}
+.extraArt{display:grid;place-items:center;flex:none;width:56px;height:56px;border-radius:16px;background:#fffdf8;border:1px solid #cfe2e7}.extraArt img{width:70%;height:70%;object-fit:contain;padding:0;background:none;border-radius:0}
+.soonTag{background:#fff2ce;border:1px solid #e3cf9f;color:#86602a;border-radius:10px;padding:1px 8px;font-size:12px;font-weight:750;white-space:nowrap}
+/* Bir dersin temaları */
+.subjectHead{display:flex;align-items:center;flex-wrap:wrap;gap:12px}.subjectHead img{width:54px;height:54px;object-fit:contain;padding:6px;border-radius:16px;background:#e5f1e4}.subjectHead .eyebrow{margin:0}.subjectHead h1{font-size:clamp(24px,6.4vw,34px)}
+.backLink{margin-left:auto;background:#eef5eb;border:1px solid #a4b9ac;border-radius:12px;padding:7px 12px;font-size:14px;font-weight:750;color:#245d55}
+.themeSection{display:grid;gap:10px;padding-bottom:4px}
+.themeGrid{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.themeCard{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 12px;border:1px solid #bccdc0;border-radius:16px;background:#fffdf6}
+.themeCard b{display:block;line-height:1.15;font-size:15px}.themeCard small{display:block;font-size:12.5px;color:#4e655c;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.themeNo{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ecede3;border:1px solid #bdc9b8;font-weight:800}
+.themeCard.ready{border-color:#79aa93;background:linear-gradient(135deg,#fbfff2,#e8f3e6)}.themeCard.ready .themeNo{background:#ffd091;border-color:#d99a4e;color:#4b371e}.themeCard.complete .themeNo{background:#d5edd3;border-color:#79aa93;color:#166446}
+.themeCard .action{padding:8px 11px;font-size:13.5px;white-space:nowrap}.themeCard.soon{background:#f8f8f0;color:#4b5f59}.themeCard.soon b{font-weight:650}
+/* Ek patikalar */
+.extraGrid{list-style:none;margin:0;padding:0 0 4px;display:grid;gap:10px}
+.extraItem{--ton:#5a3fb0;--zemin:#efeafb;display:grid;gap:8px;padding:14px;border:1px solid #bccdc0;border-radius:18px;background:linear-gradient(160deg,#fffdf6 55%,var(--zemin))}
+.extraItem.tone-altin{--ton:#9a6a12;--zemin:#fbefd2}.extraItem.tone-petrol{--ton:#0e6e8c;--zemin:#dcedf2}.extraItem.tone-kiremit{--ton:#b4541a;--zemin:#fbe3d4}.extraItem.tone-turuncu{--ton:#c2621a;--zemin:#ffe8d2}.extraItem.tone-lacivert{--ton:#1f3f7a;--zemin:#e0e7f5}
+.discoverIcon{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:var(--zemin);color:var(--ton)}.discoverIcon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.extraItem h2{font-size:18px;line-height:1.12;margin-bottom:3px}.extraItem p{font-size:14px;color:#4a625c;line-height:1.35}
+.extraFoot{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:12px;font-weight:750;color:#5a7068}.extraFoot .source{color:var(--ton);background:var(--zemin);border-radius:9px;padding:3px 9px}.extraFoot .soonTag{margin-left:auto}
+.extraItem.later{opacity:.65;filter:saturate(.6)}
+/* Oyun dolabı */
+.gameGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-bottom:4px}
+.gameCard{display:grid;align-content:start;gap:6px;padding:12px;border:1px solid #a8c3af;border-radius:18px;background:#fffdf5}
+.gameCard img{width:48px;height:48px;object-fit:contain}.gameCard .eyebrow{margin:0}.gameCard h2{font-size:17px;line-height:1.15}.gameCard p:not(.eyebrow){font-size:13px;color:#4a625c;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.gameCard .action{align-self:end;justify-self:start;padding:8px 13px;font-size:14px;margin-top:auto}
+/* Duyurular: üst barda, sınıf seçiminin sağında */
+#ogrenciUst{position:fixed;top:6px;right:10px;z-index:20}
+.duyuruZil{position:relative;display:grid;place-items:center;width:42px;height:42px;min-height:0;padding:0;border:1px solid #f0d58e;border-radius:50%;background:#fff3cf;box-shadow:0 2px 0 #e6cf93;color:#b4541a}
+.duyuruZil svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.duyuruZil[aria-expanded=true]{background:#ffe6a8}
+.duyuruSayi{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#e4572e;color:#fff;font:800 11px/20px var(--ui);font-style:normal;border:2px solid #fffdf6}
+.duyuruKutu{position:absolute;top:50px;right:0;width:min(360px,calc(100vw - 20px));max-height:min(520px,calc(100dvh - 130px));overflow:auto;padding:12px;border:1px solid #bccdc0;border-radius:18px;background:#fffdf6;box-shadow:0 18px 40px -18px #10384b80}
+.duyuruKutu header{display:flex;align-items:center;justify-content:space-between;padding:0 0 8px;background:none;border:0}.duyuruKutu h2{font-size:19px}.duyuruKutu ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.duyuruKutu a{display:flex;gap:10px;align-items:flex-start;padding:9px;border-radius:13px}.duyuruKutu .oIk{width:32px;height:32px;object-fit:contain;flex:none}
+.duyuruKutu b,.duyuruKutu small,.duyuruKutu em{display:block}.duyuruKutu small{color:#52645c;font-size:13px;line-height:1.3}.duyuruKutu em{font-style:normal;font-size:12px;color:#8a9a8f;margin-top:2px}
+.duyuruKutu li.yeni a{background:#eef6f3}.duyuruKutu li.yeni b:after{content:"";display:inline-block;width:8px;height:8px;margin-left:6px;border-radius:50%;background:#e4572e;vertical-align:middle}
+.textButton{border:0;background:none;color:#0e6e8c;font-weight:750;font-size:13px;padding:4px}
+/* Tablet: iki sütunlu masa, daha geniş ızgaralar */
+@media(min-width:600px){
+ .deskLayout{grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr)}
+ .heroCarousel{min-height:300px}.featureCopy h2{font-size:28px}
+ .courseGrid,.gameGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .lessonGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .extraGrid,.themeGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ nav a{flex-direction:row;font-size:14px;gap:6px}
+}
