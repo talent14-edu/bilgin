@@ -58,6 +58,7 @@ function prodDurak(arg){
  const [t,yol]=P.adimlar[i],son=i===P.adimlar.length-1;
  screen.innerHTML=`<div class="ppDurakBar"><a class="switchLesson" href="#patika">← Patikam</a><div><small>${i+1}/${P.adimlar.length} · ${ppTarama(t)?'Tarama testi':'Ders adımı'}</small><b>${escHtml(t)}</b></div><button type="button" class="action" data-bitti>${b.has(i)?(son?'Patikam →':'Sıradaki →'):'Bitirdim ✓'}</button></div>
  <iframe class="ppCerceve" src="${P.kok+yol}/" title="${escHtml(t)}" allow="autoplay; fullscreen; clipboard-write"></iframe>`;
+ Yatay.otoBar(screen.querySelector('.ppDurakBar'));
  const btn=screen.querySelector('[data-bitti]');
  const ileri=()=>{location.hash=son?'patika':'durak/'+(i+1)};
  btn.onclick=()=>{if(!ppBiten().has(i))ppBitir(i);ileri()};

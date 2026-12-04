@@ -118,6 +118,7 @@ header{padding-right:64px}
 #screen:has(>.ppCerceve){padding:8px;gap:8px}
 .ppDurakBar{display:flex;align-items:center;gap:8px}.ppDurakBar>div{flex:1;min-width:0}.ppDurakBar small{display:block;font-size:12px;color:#31616a;font-weight:750}.ppDurakBar b{display:block;font-size:15px;line-height:1.15;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ppDurakBar .switchLesson{padding:7px 10px;font-size:13px;white-space:nowrap}.ppDurakBar .action{padding:8px 12px;font-size:14px;white-space:nowrap;background:#268158}
+.ppDurakBar.ybBar{padding:8px 10px;background:#fffdf4;border-bottom:2px solid #dae2d5;border-radius:0 0 16px 16px}
 .ppCerceve{flex:1;min-height:0;width:100%;border:1px solid #a8c3af;border-radius:16px;background:#fff}
 /* Pasaport (web.css'teki kitapçığın mobil hâli) */
 .passport{display:grid;gap:0;padding:0;overflow:hidden;border-color:#c9a86a;background:#fffaf0;box-shadow:0 5px 0 #e3d2ad;flex:none}

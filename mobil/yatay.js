@@ -89,8 +89,49 @@ const Yatay = (() => {
     el.onkeydown = e => { const y = {ArrowRight: 1, ArrowLeft: -1}[e.key]; if (y) git(s + y); };
   }
 
+  // Durak ekranının üst çubuğu içeriğin üstünde durur ve kendiliğinden saklanır: içerik tam boy
+  // görünsün. Fare üst kenara gelince (ince şerit), ortadaki tutamağa dokununca ya da Tab ile
+  // gelinince iner; fare çıkınca / bir süre dokunulmayınca / içeriğe tıklanınca yine çekilir.
+  // (iframe olay yutar: üst kenarda iframe'in üstünde ince bir şerit olayları yakalar.)
+  function otoBar(bar) {
+    if (!bar || bar.dataset.oto) return;
+    bar.dataset.oto = '1';
+    const kap = bar.parentElement;
+    kap.classList.add('ybKap');
+    bar.classList.add('ybBar');
+    const serit = document.createElement('div');
+    serit.className = 'ybSerit';
+    serit.setAttribute('aria-hidden', 'true');
+    const tut = document.createElement('button');
+    tut.type = 'button';
+    tut.className = 'ybTut';
+    tut.setAttribute('aria-label', 'Üst çubuğu göster');
+    tut.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    kap.prepend(serit, tut);
+    let t = 0, fare = false;
+    const ac = (sure) => {
+      clearTimeout(t); kap.classList.add('ybAcik'); bar.inert = false; tut.setAttribute('aria-expanded', 'true');
+      if (sure) t = setTimeout(kapa, sure);
+    };
+    const kapa = () => {
+      clearTimeout(t);
+      if (fare || bar.contains(document.activeElement)) { t = setTimeout(kapa, 1200); return; }
+      kap.classList.remove('ybAcik'); bar.inert = true; tut.setAttribute('aria-expanded', 'false');
+    };
+    serit.onpointerenter = () => ac();
+    tut.onclick = () => ac(3500);
+    tut.onpointerenter = e => { if (e.pointerType === 'mouse') ac(); };
+    bar.onpointerenter = e => { if (e.pointerType === 'mouse') { fare = true; ac(); } };
+    bar.onpointerleave = e => { if (e.pointerType === 'mouse') { fare = false; ac(900); } };
+    bar.onpointerdown = () => ac(3500);
+    // İçerik (iframe) odaklanınca ana pencere odağı kaybeder: çubuk hemen çekilir.
+    const odak = () => { if (bar.isConnected) { if (document.activeElement && document.activeElement.tagName === 'IFRAME') { clearTimeout(t); t = setTimeout(kapa, 250); } } else removeEventListener('blur', odak); };
+    addEventListener('blur', odak);
+    ac(2600); // açılışta kısa süre görünsün: nerede olduğu anlaşılsın
+  }
+
   // Telefon dönünce ya da pencere değişince sayfa boyu yeniden hesaplanır.
   let bekle = 0;
   addEventListener('resize', () => { cancelAnimationFrame(bekle); bekle = requestAnimationFrame(() => { if (son && son.el.isConnected) ciz(son.el, son.cfg); }); });
-  return {iste, ciz};
+  return {iste, ciz, otoBar};
 })();
