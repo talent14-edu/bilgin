@@ -8,7 +8,9 @@ const Yatay = (() => {
   const kac = s => String(s ?? '').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 
   // acik: bu ekran yatay ister mi; geri: perdedeki kaçış bağlantısı {href, yazi}
-  function iste(acik, geri) {
+  // ayar.dik: yatay istemeyen ekranlar dik zorlanır (yan tutulan telefonda "dik çevir" perdesi). Okumino açar, BİLGİN açmaz.
+  function iste(acik, geri, ayar) {
+    const dik = !acik && !!(ayar && ayar.dik);
     let p = document.querySelector('.yanCevir');
     if (!p) {
       p = document.createElement('div');
@@ -19,7 +21,14 @@ const Yatay = (() => {
       document.body.append(p);
     }
     if (geri) { const a = p.querySelector('.ycGeri'); a.href = geri.href; a.textContent = '← ' + geri.yazi; }
+    p.classList.toggle('dik', dik);
+    p.setAttribute('aria-label', dik ? 'Telefonunu dik çevir' : 'Telefonunu yan çevir');
+    p.querySelector('b').textContent = dik ? 'Telefonunu dik çevir' : 'Telefonunu yan çevir';
+    p.querySelector('p').textContent = dik ? 'Bu ekran dik açılır. Yalnız patika yatay.' : 'Patika yatay ekranda açılır.';
     document.documentElement.classList.toggle('yatayIster', !!acik);
+    document.documentElement.classList.toggle('dikIster', dik);
+    // Tam ekran ya da ana ekrana eklenmiş uygulamada yön gerçekten kilitlenir; tarayıcı izin vermezse perde yeter.
+    if (ayar && ayar.dik) try { const o = screen.orientation; if (o && o.lock) o.lock(acik ? 'landscape' : 'portrait').catch(() => {}); } catch (e) {}
     // Simülatördeysek (iframe) cihazı kendiliğinden yan çevirsin diye haber ver; ekranlar arası
     // geçişte kapat-aç titremesi olmasın diye yalnız karenin sonundaki durum gönderilir.
     if (window.parent !== window) {

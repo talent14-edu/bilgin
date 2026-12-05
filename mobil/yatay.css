@@ -9,9 +9,19 @@
  .ycTelefon i{position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#fff}
  .ycTelefon:after{content:"";position:absolute;right:-34px;top:-16px;width:26px;height:26px;border:4px solid #ffd27a;border-left-color:transparent;border-bottom-color:transparent;border-radius:50%;animation:ycOk 2.4s ease-in-out infinite}
 }
+/* Dik zorlanan ekranlar: yalnız yan tutulan dokunmatik telefonda (masaüstü ve simülatör etkilenmez) */
+@media (orientation:landscape) and (max-height:500px) and (hover:none){
+ html.dikIster .yanCevir{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;text-align:center;background:#0a1322eb;color:#fff;backdrop-filter:blur(3px)}
+ html.dikIster .yanCevir b{font:800 24px/1.15 var(--yp-font)}html.dikIster .yanCevir p{margin:0;color:#c9d6e6;font-size:15px}
+ html.dikIster .yanCevir .ycGeri{display:none}
+ html.dikIster .ycTelefon{width:64px;height:108px;margin-bottom:6px;border:5px solid #fff;border-radius:14px;position:relative;transform:rotate(-90deg);animation:ycDik 2.4s ease-in-out infinite}
+ html.dikIster .ycTelefon i{position:absolute;left:50%;bottom:6px;width:14px;height:4px;margin-left:-7px;border-radius:2px;background:#fff}
+ html.dikIster{overflow:hidden}
+}
+@keyframes ycDik{0%,20%{transform:rotate(-90deg)}55%,85%{transform:rotate(0)}100%{transform:rotate(-90deg)}}
 @keyframes ycDon{0%,20%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
 @keyframes ycOk{0%,20%{opacity:1}50%,100%{opacity:0}}
-@media (prefers-reduced-motion:reduce){.ycTelefon,.ycTelefon:after{animation:none}.ycTelefon{transform:rotate(-90deg)}}
+@media (prefers-reduced-motion:reduce){.ycTelefon,.ycTelefon:after{animation:none}.ycTelefon{transform:rotate(-90deg)}html.dikIster .ycTelefon{transform:none}}
 /* Yatay tutulunca patika/durak tam ekran: üst bar ve alt menü gizlenir */
 @media (orientation:landscape){
  html.yatayIster body>header,html.yatayIster body>nav,html.yatayIster .shell>header,html.yatayIster .shell>nav,html.yatayIster #ogrenciUst{display:none!important}
