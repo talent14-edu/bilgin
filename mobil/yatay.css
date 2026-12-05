@@ -1,7 +1,8 @@
 /* Yatay patika + "yan çevir" perdesi (Okumino ve BİLGİN mobil ortak; renkler uygulamadan --yp-* ile gelir). */
 :where(:root){--yp-ana:#097b85;--yp-ana-g:#075663;--yp-bitti:#268158;--yp-bitti-g:#145a40;--yp-kilit:#dae2d5;--yp-kilit-g:#a5b4a5;--yp-yol:#9db8a3;--yp-zemin:#fffdf4;--yp-yazi:#0b2e4f;--yp-yumusak:#a3d4c0;--yp-tarama:#f6e7c6;--yp-tarama-g:#c9a86a;--yp-font:inherit}
 .yanCevir{display:none}
-@media (orientation:portrait){
+/* Yalnız telefonda (700 px'ten dar): tablet dikeyde de patikayı açar (Ben 05.12.2026, tablet düzeni) */
+@media (orientation:portrait) and (max-width:699px){
  html.yatayIster .yanCevir{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;text-align:center;background:#0a1322eb;color:#fff;backdrop-filter:blur(3px)}
  .yanCevir b{font:800 24px/1.15 var(--yp-font)}.yanCevir p{margin:0;color:#c9d6e6;font-size:15px}
  .yanCevir .ycGeri{margin-top:18px;color:#fff;border:1px solid #ffffff55;border-radius:14px;padding:9px 16px;font-weight:700;font-size:14px;text-decoration:none}

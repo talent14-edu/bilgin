@@ -146,3 +146,75 @@ header{padding-right:64px}
 :root{--yp-ana:#097b85;--yp-ana-g:#075663;--yp-bitti:#268158;--yp-bitti-g:#145a40;--yp-kilit:#dae2d5;--yp-kilit-g:#a5b4a5;--yp-yol:#9db8a3;--yp-zemin:#fffdf4;--yp-yazi:#0b2e4f;--yp-yumusak:#a3d4c0;--yp-font:'Trebuchet MS',system-ui,sans-serif}
 #screen:has(>.ypKok){padding:4px 6px;overflow:hidden}
 .ypKok{border:1px solid #9fbeb3;border-radius:20px;background:radial-gradient(ellipse at 5% 90%,#dceccc 1%,transparent 42%),linear-gradient(150deg,#fffdf3,#eef4e6)}
+
+/* Adım ekranı: "Yolculuğum" düğmesi + sağdan açılan panel (Okumino'daki Okuma Yolculuğum'un BİLGİN hâli) */
+.ppDurakBar .yolAc{display:flex;align-items:center;gap:6px;min-height:40px;padding:6px 12px;border:1px solid #a4b9ac;border-radius:12px;background:#eef5eb;font:750 14px var(--ui);color:#0b5a66;white-space:nowrap;cursor:pointer}
+.ppDurakBar .yolAc img{width:22px;height:22px;object-fit:contain}
+.yolPerde{position:fixed;inset:0;z-index:70;background:#0b2e4f66;animation:yolSol .2s ease-out}
+.yolPanel{position:fixed;top:0;right:0;bottom:0;z-index:71;width:min(400px,88vw);display:flex;flex-direction:column;gap:10px;padding:0 16px calc(16px + env(safe-area-inset-bottom));background:#fffdf4;border-radius:24px 0 0 24px;box-shadow:-20px 0 40px -20px #0b2e4f80;overflow-y:auto;overscroll-behavior:contain;animation:yolGir .26s cubic-bezier(.2,.9,.3,1)}
+.yolPanel[hidden],.yolPerde[hidden]{display:none}
+@keyframes yolGir{from{transform:translateX(100%)}}@keyframes yolSol{from{opacity:0}}
+.yolBas{position:sticky;top:0;z-index:1;display:flex;align-items:flex-start;gap:10px;margin:0 -16px;padding:16px 16px 8px;background:#fffdf4}.yolBas>div{flex:1;min-width:0}
+.yolBas small{display:block;font:800 11px var(--ui);letter-spacing:.08em;text-transform:uppercase;color:#b4541a}
+.yolBas h2{margin:2px 0 0;font:800 20px/1.15 var(--el);color:#0b2e4f}
+.yolKapat{flex:none;width:40px;height:40px;border:1px solid #c9d6c6;border-radius:50%;background:#fff;font-size:16px;color:#0b2e4f;cursor:pointer}
+.yolIlerleme{display:flex;align-items:center;gap:10px}.yolIlerleme progress{flex:1;height:10px;accent-color:#117d75}.yolIlerleme small{font-weight:800;color:#31616a;white-space:nowrap}
+.yolListe{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.yolListe .yolTema{margin:8px 2px 0;font:800 12px var(--ui);letter-spacing:.04em;color:#0e6e8c;text-transform:uppercase}
+.yolListe li>a,.yolListe li>div{display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 10px;border:1px solid transparent;border-radius:16px;color:inherit;text-decoration:none}
+.yolListe li>a{background:#fff;border-color:#c9d6c6;box-shadow:0 2px 0 #dae2d5}
+.yolListe li.su>div{background:#e6f4f1;border:2px solid #097b85}
+.yolListe li.kilit{opacity:.55}
+.yolNo{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#dae2d5;font:800 14px var(--ui);color:#4b6660}
+.yolNo svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2}
+.yolListe li.tamam .yolNo{background:#268158;color:#fff}.yolListe li.su .yolNo{background:#097b85;color:#fff}.yolListe li.acik .yolNo{background:#ff8a3d;color:#fff}
+.yolAd{flex:1;min-width:0;line-height:1.2}.yolAd b{display:block;font-size:15px;color:#0b2e4f;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.yolAd small{display:block;font-size:12px;color:#50695c}
+.yolListe li>a i{font-style:normal;font-size:22px;color:#245d55}
+.yolDon{margin-top:auto;padding:10px;text-align:center;font-weight:750;color:#0b5a66}
+@media (orientation:landscape) and (max-height:500px){.yolPanel{width:min(400px,60vw);gap:8px}.yolListe li>a,.yolListe li>div{min-height:44px;padding:4px 10px}.yolNo{width:28px;height:28px}}
+@media (max-width:420px){.ppDurakBar .yolAc span{display:none}.ppDurakBar .yolAc{padding:6px 9px}}
+@media (prefers-reduced-motion:reduce){.yolPanel,.yolPerde{animation:none}}
+
+/* Tablet (dokunmatik, en az 700 px geniş, 500 px'ten uzun): alanı kullan, dokunma hedefleri ve yazı büyür.
+   Masaüstü (fare) ve telefon değişmez. */
+@media (hover:none) and (pointer:coarse) and (min-width:700px) and (min-height:501px){
+  body{grid-template-rows:66px minmax(0,1fr) 70px}
+  header img{height:44px;width:auto}
+  nav a{min-height:54px;padding:6px 16px;font-size:17px;gap:8px;border-radius:14px}nav img,nav svg{width:32px;height:32px}
+  main{width:min(100%,1180px);padding:18px 28px;gap:14px}
+  .deskTitle h1{font-size:38px}.deskTitle>a{font-size:16px;padding:7px 14px}
+  #screen:has(>.anaKart)>.heroCarousel{flex:1 1 auto;max-height:58vh;min-height:clamp(320px,40vh,460px)}
+  .heroArrow{width:44px;height:44px;font-size:26px}
+  .featureArt{inset:8% 2% 16% 44%}
+  .featureCopy{width:52%;padding:28px 0 70px 32px;gap:12px}
+  .featureCopy .eyebrow{font-size:15px}
+  .featureCopy h2{font-size:clamp(32px,4.2vw,46px)}
+  .featureCopy p:not(.eyebrow){font-size:19px}
+  .featureCopy .action{padding:12px 20px;font-size:18px;border-radius:14px}
+  .heroSlide blockquote p{font-size:clamp(24px,3.2vw,34px)}.heroSlide blockquote footer{font-size:17px}
+  .heroGames img{width:40px;height:40px}.heroGames small{font-size:15px}
+  .heroNav{left:28px;right:18px;bottom:16px}
+  .anaKart{padding:16px 20px;gap:16px;border-radius:24px}.anaKart>img{width:62px;height:62px}.anaKart small{font-size:15px}.anaKart b{font-size:21px}.anaKart i{font-size:32px}
+  .ppBar progress{height:11px}.ppBar em{font-size:15px}
+  .pageNote{font-size:16px}
+  .lessonGrid{gap:16px}
+  .lessonCard{padding:20px;gap:12px;border-radius:24px;min-height:190px}.lessonCard img{width:80px;height:80px;border-radius:20px}
+  .lessonName b{font-size:24px}.lessonName small{font-size:15px}.lessonMeter progress{height:11px}.lessonMeter small{font-size:15px}.lessonCard i{font-size:30px;top:16px;right:18px}
+  .lessonCard.extraLesson{min-height:0;padding:16px 20px}.lessonCard.extraLesson img{width:60px;height:60px;flex:none}
+  /* Patika ve adım: tam genişlik */
+  main:has(>.ypKok),main:has(>.ppCerceve){width:100%;max-width:none}
+  #screen:has(>.ppCerceve){padding:10px 14px;gap:10px}
+  .ppDurakBar small{font-size:14px}.ppDurakBar b{font-size:19px}
+  .ppDurakBar .switchLesson,.ppDurakBar .action,.ppDurakBar .yolAc{min-height:50px;padding:8px 16px;font-size:16px}
+  .yolPanel{width:min(460px,70vw)}.yolAd b{font-size:17px}.yolAd small{font-size:13.5px}.yolListe li>a,.yolListe li>div{min-height:58px}.yolNo{width:38px;height:38px;font-size:16px}
+}
+/* Yatay tablet anasayfa: öneri solda büyük, Patikam ve Pasaportum sağda */
+@media (hover:none) and (pointer:coarse) and (min-width:700px) and (min-height:501px) and (orientation:landscape){
+  main:has(>.heroCarousel){display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);align-content:stretch;column-gap:20px}
+  main:has(>.heroCarousel)>.deskTitle{grid-column:1/-1}
+  #screen:has(>.anaKart)>.heroCarousel{grid-column:1;grid-row:2/5;min-height:0;height:auto;max-height:none}
+  main:has(>.heroCarousel)>.anaKart{grid-column:2}
+  main:has(>.heroCarousel)>.ppKart{flex-direction:column;align-items:flex-start;padding:22px}
+  main:has(>.heroCarousel)>.ppKart>span:not(.seal){width:100%}
+  main:has(>.heroCarousel)>.ppKart>i{display:none}
+}
